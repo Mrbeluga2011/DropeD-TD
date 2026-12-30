@@ -1,58 +1,76 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dropped TD Values</title>
+<title>Dropped TD — gem values</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{font-family:Fredoka,system-ui,sans-serif;font-weight:700;color:#fff;min-height:100vh;padding:20px;background:linear-gradient(#ffac30,#c45206) fixed}
-#bg{position:fixed;inset:-440px 0 0 -440px;background-size:220px;animation:run 8s linear infinite;z-index:-1}
+body{font-family:Fredoka,system-ui,sans-serif;font-weight:700;color:#fff;min-height:100vh;padding:14px;background:linear-gradient(#ffac30,#c45206) fixed}
+#bg{position:fixed;inset:-220px 0 0 -220px;background-size:220px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='%23fff' fill-opacity='.16'%3E%3Cpath d='M55 15l35 40-35 40-35-40zM165 125l35 40-35 40-35-40z'/%3E%3Cpath d='M165 40l14 16-14 16-14-16zM55 150l14 16-14 16-14-16z'/%3E%3C/svg%3E");animation:run 10s linear infinite;z-index:-1}
 @keyframes run{to{transform:translate(220px,220px)}}
 @media (prefers-reduced-motion:reduce){#bg{animation:none}}
-h1,h2,p,b,span,button,th,td,summary{text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 3px 0 #000}
-h1{text-align:center;font-size:44px}p{text-align:center}
-nav,.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;justify-content:center}
-input,select,button{font:inherit;font-size:17px;padding:10px 14px;border:3px solid #000;border-radius:10px;background:#1e1e28;color:#fff;cursor:pointer}
-input{flex:1;cursor:text}
-nav button[aria-pressed=true]{background:linear-gradient(#78e63c,#2a8c0e)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
-.card,.box{border:4px solid #000;border-radius:14px;background:linear-gradient(var(--a,#ce640c),var(--b,#803002));padding:10px;text-align:center}
-.card{aspect-ratio:1;display:flex;flex-direction:column;align-items:center}
-.card img{flex:1;min-height:0;width:100%;object-fit:contain}
-.box{margin-bottom:14px;overflow-x:auto}.box img{width:90px}
-table{border-collapse:collapse;margin:8px auto}th,td{border:2px solid #000;padding:6px 12px;background:#0004}
-summary{font-size:24px;cursor:pointer}
+main{max-width:1040px;margin:auto;border:4px solid #000;background:linear-gradient(#ffac30,#c45206);box-shadow:inset 0 0 0 2px #ffd696,0 10px 0 #0006;padding:14px}
+h1,h2,p,b,span,button,th,td{text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 3px 0 #000}
+h1{font-size:clamp(30px,8vw,48px);text-align:center}#sub{text-align:center}
+nav,.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+button,input,select{font:inherit;font-size:17px;color:#fff;border:3px solid #000;border-radius:0;padding:9px 16px;background:linear-gradient(#ffc446,#d26e0f)}
+button,select{cursor:pointer}button:active{transform:translateY(2px)}
+input{flex:1;min-width:200px;background:#5a2001}input::placeholder{color:#ffd696}
+button[aria-pressed=true]{background:linear-gradient(#8cff5a,#32b428)}
+#out{border:4px solid #000;background:linear-gradient(#ce640c,#803002);padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:linear-gradient(var(--a),var(--b));border:4px solid #000;padding:8px;text-align:center;display:flex;flex-direction:column;gap:6px;transition:transform .1s}
+.card:hover{transform:scale(1.04)}
+.pic{height:110px;width:100%;object-fit:contain}
+.rar{font-size:13px}.val{font-size:28px}
+.gem{height:.9em;width:.9em;vertical-align:-.08em;object-fit:contain}
+.tr{border:3px solid #000;padding:3px 6px;font-size:14px;background:#4a4a55}
+.rise,.slowrise{background:linear-gradient(#8cff5a,#32b428)}.fall,.slowfall{background:linear-gradient(#ee5a5f,#96141a)}
+.note,.ex{font-size:12px}.note{color:#ffe866}
+.box{border:4px solid #000;background:linear-gradient(var(--a,#ffc446),var(--b,#d26e0f));padding:12px;margin-bottom:12px;overflow-x:auto}.box:last-child{margin-bottom:0}
+.box h2{font-size:22px;margin-bottom:8px}.box p{margin:4px 0}
+table{border-collapse:collapse;width:100%}td,th{border:2px solid #000;background:#0003;padding:6px 10px;text-align:left;white-space:nowrap}
 .Common{--a:#b9bec6;--b:#5d636d}.Uncommon{--a:#78e63c;--b:#2a8c0e}.Rare{--a:#46beff;--b:#1469d2}
 .Epic{--a:#c56bff;--b:#631aa8}.Legendary{--a:#ffd93b;--b:#c77700}.Mythic{--a:#ee5a5f;--b:#96141a}
 [hidden]{display:none!important}
 </style>
 <div id="bg"></div>
-<h1>Dropped TD</h1><p id="tot">Loading…</p>
-<nav><button data-t="values">Values</button><button data-t="stats">DPS and stats</button><button data-t="log">Update log</button><button id="fs">Full screen</button></nav>
+<main>
+<h1>Dropped TD</h1><p id="sub">Loading…</p>
+<nav><button data-t="values">Values</button><button data-t="gems">Get Gems</button><button data-t="stats">Stats</button><button data-t="log">Updates</button></nav>
 <div class="bar" id="bar"><input id="q" placeholder="Search a unit" aria-label="Search a unit">
 <select id="s" aria-label="Sort"><option value="value">Highest value</option><option value="dps">Highest DPS</option><option value="exist">Fewest exist</option></select></div>
 <div id="out"></div>
+</main>
 <script>
-const $=i=>document.getElementById(i),n=x=>x.toLocaleString("en");let D,tab="values";
-const pic=u=>u.img?`<img src="${u.img}" alt="">`:"<img alt=''>";
+const $=i=>document.getElementById(i),n=x=>(x??0).toLocaleString("en");let D,tab="values";
+const T={rise:"▲ Rising",slowrise:"↗ Slowly rising",stable:"● Stable",slowfall:"↘ Slowly dropping",fall:"▼ Dropping"};
+const P={Daily:"Daily",Weekly:"Weekly",Monthly:"Monthly"};
+const gem=()=>D.gemIcon?`<img class="gem" src="${D.gemIcon}" alt="gems">`:"💎";
+const pic=u=>u.img?`<img class="pic" src="${u.img}" alt="">`:'<div class="pic"></div>';
+const table=rows=>`<table>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 function draw(){
   if(!D)return;
   document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==tab));
-  $("bar").hidden=tab=="log";
-  if(tab=="log"){$("out").innerHTML=[...D.log].reverse().map((l,i)=>`<details class="box" ${i?"":"open"}><summary>${l.name}</summary>${l.lines.map(x=>`<p>${x}</p>`).join("")}</details>`).join("");return}
+  $("bar").hidden=tab=="log"||tab=="gems";
+  const out=$("out");out.className="";
+  if(tab=="log"){out.innerHTML=[...D.log].reverse().map(l=>`<div class="box"><h2>${l.name}</h2>${l.lines.map(x=>`<p>${x}</p>`).join("")}</div>`).join("");return}
+  if(tab=="gems"){
+    const g=D.gems||{quests:[],codes:[]};
+    out.innerHTML=`<div class="box"><h2>Gems per match win</h2>${table([["Easy",2],["Normal",4],["Medium",8],["Hard",15]].map(([a,b])=>[a,b+" "+gem()]))}</div>
+    <div class="box"><h2>Gems per quest</h2>${table((g.quests||[]).map(q=>[P[q.period]||q.period,`${q.low}–${q.high} ${gem()}`]))}</div>
+    <div class="box"><h2>Codes</h2>${table((g.codes||[]).map(c=>[c.code,`${c.gems} ${gem()}`]))}</div>`;return}
   const k=$("s").value,list=D.units.filter(u=>u.name.toLowerCase().includes($("q").value.toLowerCase()))
-    .sort((a,b)=>k=="exist"?a.exist-b.exist:b[k]-a[k]);
-  $("out").className=tab=="values"?"grid":"";
-  $("out").innerHTML=list.map(u=>{
-    if(tab=="values")return `<div class="card ${u.rarity}">${pic(u)}<b>${u.name}</b><span>${u.rarity}</span><span>Value: ${n(u.value)}</span><span>Exist: ${n(u.exist)}</span></div>`;
-    const cols=[...new Set(u.lv.flatMap(Object.keys))];
-    return `<div class="box ${u.rarity}">${pic(u)}<h2>${u.name}</h2><table><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>${u.lv.map(r=>`<tr>${cols.map(c=>`<td>${n(r[c]??0)}</td>`).join("")}</tr>`).join("")}</table></div>`;
-  }).join("")||"<p>No unit with that name.</p>";
-  if(tab=="log")$("out").className="";
+    .sort((a,b)=>k=="exist"?a.exist-b.exist:(b[k]??-1)-(a[k]??-1));
+  if(!list.length){out.innerHTML='<p class="box">No unit with that name.</p>';return}
+  if(tab=="values"){
+    out.className="grid";
+    out.innerHTML=list.map(u=>`<div class="card ${u.rarity}">${pic(u)}<b>${u.name}</b><span class="rar">${u.rarity}</span>
+      <span class="val">${u.value==null?"—":n(u.value)+" "+gem()}</span>${u.trend?`<span class="tr ${u.trend}">${T[u.trend]||u.trend}</span>`:""}
+      ${u.note?`<span class="note">${u.note}</span>`:""}<span class="ex">Exist: ${n(u.exist)}</span></div>`).join("");return}
+  out.innerHTML=list.map(u=>{const cols=[...new Set(u.lv.flatMap(Object.keys))];
+    return `<div class="box ${u.rarity}"><h2 style="color:var(--c)">${u.name}</h2><table><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>${u.lv.map(r=>`<tr>${cols.map(c=>`<td>${n(r[c])}</td>`).join("")}</tr>`).join("")}</table></div>`}).join("");
 }
-document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;$("out").className="";draw()});
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
 $("q").oninput=$("s").onchange=draw;
-$("fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
-  D=d;if(d.tile)$("bg").style.backgroundImage=`url(${d.tile})`;
-  $("tot").textContent="Total exist: "+n(d.units.reduce((s,u)=>s+u.exist,0));draw();
-}).catch(()=>{$("tot").textContent="Couldn’t load values. Refresh the page."});
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{D=d;if(d.tile)$("bg").style.backgroundImage=`url(${d.tile})`;$("sub").textContent="Unit values in gems";draw()})
+  .catch(()=>{$("sub").textContent="Couldn’t load values. Refresh the page."});
 </script></html>
