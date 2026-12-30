@@ -1,0 +1,22 @@
+name: update-values
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 * * * *"
+permissions: {contents: read, pages: write, id-token: write}
+concurrency: {group: pages}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 update.py
+        env:
+          ROBLOX_KEY: ${{ secrets.ROBLOX_KEY }}
+          UNIVERSE_ID: ${{ vars.UNIVERSE_ID }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - uses: actions/deploy-pages@v4
